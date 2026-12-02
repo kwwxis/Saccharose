@@ -322,6 +322,7 @@ export const ZenlessVersions: GameVersions = new GameVersions([
   new GameVersion({number: '3.1', prevNumber: '3.0', showTextmapChangelog: true}),
   new GameVersion({number: '3.2', prevNumber: '3.1', showTextmapChangelog: true}),
   new GameVersion({number: '3.3', prevNumber: '3.2', showTextmapChangelog: true}),
+  new GameVersion({number: '3.4', prevNumber: '3.3', showTextmapChangelog: true}),
 ], true);
 
 // TODO: This needs to be updated with each new Wuthering Waves version!
@@ -351,7 +352,7 @@ export const CurrentGenshinVersion: GameVersion = GenshinVersions.get('7.2');
 export const CurrentStarRailVersion: GameVersion = StarRailVersions.get('4.7');
 
 // TODO: This needs to be updated with each new Zenless Zone Zero version!
-export const CurrentZenlessVersion: GameVersion = ZenlessVersions.get('3.3');
+export const CurrentZenlessVersion: GameVersion = ZenlessVersions.get('3.4');
 
 // TODO: This needs to be updated with each new Wuthering Waves version!
 export const CurrentWuwaVersion: GameVersion = WuwaVersions.get('3.1');
