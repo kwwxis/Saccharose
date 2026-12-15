@@ -319,7 +319,7 @@ async function mapGcgDeclaredValueSet(): Promise<Record<string, string>> {
 
   propertySchema[findKeyWithValue(rawRecord, 'Char_Skill_11062', 0)] = 'name';
   propertySchema[findKeyWithValue(rawRecord, 'EffectNum', 2)] = 'type';
-  propertySchema[findKeyWithValue(rawRecord, 2, 2)] = 'value';
+  propertySchema[findKeyWithValue(rawRecord, 3, 2)] = 'value';
   propertySchema[findKeyWithValue(rawRecord, 'GCG_ELEMENT_CRYO', 2)] = 'element';
   propertySchema[findKeyWithValue(rawRecord, v => typeof v === 'object', 0)] = 'declaredValueMap';
 

@@ -33,7 +33,7 @@ import { importPlainTextMap } from '../util/import_plaintext.ts';
 
 export async function importGenshinFilesCli() {
   const options_beforeDb: (ArgsOptionDefinition & UsageOptionDefinition)[] = [
-    {name: 'fix-document-excel', type: Boolean, description: 'Fixes some issues unique to DocumentExcelConfigData.'},
+    {name: 'fix-broken-excels', type: Boolean, description: 'Fixes some issues unique to certain broken excels.'},
     {name: 'deobf-excel', type: Boolean, description: 'Deobfuscate Excels.'},
     {name: 'deobf-bin', type: Boolean, description: 'Deobfuscate BinOutput.'},
     {name: 'make-excels', type: Boolean, description: 'Creates some of the excels that are no longer updated by the game client (run before normalize)'},
@@ -147,7 +147,7 @@ export async function importGenshinFilesCli() {
   if (options['deobf-bin']) {
     await writeDeobfBin();
   }
-  if (options['fix-document-excel']) {
+  if (options['fix-broken-excels']) {
     const filePath = getGenshinDataFilePath('./ExcelBinOutput/DocumentExcelConfigData.json');
     let fileContent = fs.readFileSync(filePath, {encoding: 'utf8'});
 
@@ -166,6 +166,37 @@ export async function importGenshinFilesCli() {
       fs.writeFileSync(filePath, fileContent, {encoding: 'utf8'});
 
       console.log('DocumentExcelConfigData was incorrect and has now been fixed!');
+    }
+    const gcgFiles = ['GCGDeckBackExcelConfigData.json', 'GCGDeckFieldExcelConfigData.json'];
+    for (const gcgFile of gcgFiles) {
+      const gcgFilePath = getGenshinDataFilePath(`./ExcelBinOutput/${gcgFile}`);
+      let gcgFileContent = fs.readFileSync(gcgFilePath, { encoding: 'utf8' });
+
+      const gcgJsonContent: any[] = JSON.parse(gcgFileContent);
+      const gcgFirstRecord = gcgJsonContent[0];
+
+      if (gcgFirstRecord && (Object.prototype.hasOwnProperty.call(gcgFirstRecord, 'id')
+        || Object.prototype.hasOwnProperty.call(gcgFirstRecord, 'Id'))) {
+        console.log(`${gcgFile} is already correct or already has been fixed!`);
+      } else {
+        const firstBraceIdx = gcgFileContent.indexOf('{');
+        const afterBrace = gcgFileContent.slice(firstBraceIdx + 1);
+        const indentMatch = afterBrace.match(/^(\r?\n)(\s*)/);
+
+        if (indentMatch) {
+          const insertPos = firstBraceIdx + 1 + indentMatch[0].length;
+          gcgFileContent = gcgFileContent.slice(0, insertPos)
+            + '"id": 0,' + indentMatch[0]
+            + gcgFileContent.slice(insertPos);
+        } else {
+          gcgFileContent = gcgFileContent.slice(0, firstBraceIdx + 1)
+            + '"id":0,'
+            + gcgFileContent.slice(firstBraceIdx + 1);
+        }
+
+        fs.writeFileSync(gcgFilePath, gcgFileContent, { encoding: 'utf8' });
+        console.log(`${gcgFile} was missing an id on its first record and has now been fixed!`);
+      }
     }
   }
   if (options['export-excel']) {
