@@ -148,7 +148,7 @@ export function __normZenlessText(text: string, langCode: LangCode, opts: NormTe
   }
 
   if (text.includes('<ruby><rt>')) {
-    text = text.replaceAll(/<ruby><rt>([^<]+)<\/rt>([^<]+)<\/ruby>/g, (_fm, base, rubi) => {
+    text = text.replaceAll(/<ruby><rt>([^<]+)<\/rt>([^<]+)<\/ruby>/g, (_fm, rubi, base) => {
       return opts.plaintext ? base : `{{Rubi|${base}|${rubi}}}`;
     });
   }
