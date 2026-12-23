@@ -298,6 +298,7 @@ export const StarRailVersions: GameVersions = new GameVersions([
   new GameVersion({number: '4.5', prevNumber: '4.4', showTextmapChangelog: true, showNewMedia: true}),
   new GameVersion({number: '4.6', prevNumber: '4.5', showTextmapChangelog: true, showNewMedia: true}),
   new GameVersion({number: '4.7', prevNumber: '4.6', showTextmapChangelog: true, showNewMedia: true}),
+  new GameVersion({number: '4.8', prevNumber: '4.7', showTextmapChangelog: true, showNewMedia: true}),
 ], true);
 
 // TODO: This needs to be updated with each new Zenless Zone Zero version!
@@ -350,7 +351,7 @@ export const WuwaVersions: GameVersions = new GameVersions([
 export const CurrentGenshinVersion: GameVersion = GenshinVersions.get('7.3');
 
 // TODO: This needs to be updated with each new Honkai Star Rail version!
-export const CurrentStarRailVersion: GameVersion = StarRailVersions.get('4.7');
+export const CurrentStarRailVersion: GameVersion = StarRailVersions.get('4.8');
 
 // TODO: This needs to be updated with each new Zenless Zone Zero version!
 export const CurrentZenlessVersion: GameVersion = ZenlessVersions.get('3.4');
